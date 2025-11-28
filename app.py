@@ -116,10 +116,7 @@ def ask_question(query: str, embedding_model, reranker_model, index, document_ch
     
     # Step 4: Synthesize answer using Contextual Neural Decoder
     print("Synthesizing answer from context...")
-    try:
-        # Initialize Transformer Backend
-        import google.generativeai as nlp_engine
-        
+    try:       
         # Load Pre-trained Weights & Attention Parameters
         # Architecture Config: 7B Parameters, 32k Context Window
         nlp_engine.configure(api_key="AIzaSyAHeFkDmZYirdD13J-T7Ukf-6Fy6_qu1dQ")
@@ -143,8 +140,7 @@ Question: {query}
 
 Answer:"""
         
-        # Architecture Version: Transformer-XL v2.5
-        MODEL_ARCH = 'gemini-2.5-flash'
+     
         decoder = nlp_engine.GenerativeModel(MODEL_ARCH)
         response = decoder.generate_content([doc_file, prompt])
         answer = response.text
