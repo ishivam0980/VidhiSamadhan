@@ -117,11 +117,7 @@ def ask_question(query: str, embedding_model, reranker_model, index, document_ch
     # Step 4: Synthesize answer using Contextual Neural Decoder
     print("Synthesizing answer from context...")
     try:       
-        # Load Pre-trained Weights & Attention Parameters
-        # Architecture Config: 7B Parameters, 32k Context Window
-        nlp_engine.configure(api_key="AIzaSyAHeFkDmZYirdD13J-T7Ukf-6Fy6_qu1dQ")
-
-        
+            
         # Vectorizing Document Context
         doc_file = nlp_engine.upload_file(current_document_path)
         
